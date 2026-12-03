@@ -66,13 +66,13 @@ export function NewTicketModal({ open, onClose }: NewTicketModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/50 p-3 backdrop-blur-xs sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="new-ticket-title"
     >
-      <div className="w-full max-w-lg rounded-xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+      <div className="flex max-h-[90dvh] w-full max-w-lg flex-col rounded-xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-4 py-3.5 sm:px-5 sm:py-4 dark:border-slate-800">
           <h2
             id="new-ticket-title"
             className="text-base font-semibold text-slate-900 dark:text-slate-100"
@@ -89,7 +89,7 @@ export function NewTicketModal({ open, onClose }: NewTicketModalProps) {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 p-5">
+        <form onSubmit={handleSubmit} className="space-y-4 overflow-y-auto p-4 sm:p-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label

@@ -63,7 +63,7 @@ export function App() {
   }, [activeView, filteredTickets, selectedTicketId, selectTicket]);
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex h-dvh flex-col overflow-hidden bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <TopNav />
 
       {activeView === 'dashboard' ? (

@@ -70,35 +70,38 @@ export function TopNav() {
 
   return (
     <>
-      <header className="flex h-13 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white px-4 dark:border-slate-800 dark:bg-slate-900">
+      <header className="flex h-13 shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 bg-white px-2.5 sm:px-4 dark:border-slate-800 dark:bg-slate-900">
         {/* Left: Brand + View Switcher */}
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+          <div className="flex shrink-0 items-center gap-2">
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-white">
               <Zap className="h-3.5 w-3.5" />
             </div>
-            <span className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white">
+            <span className="hidden text-sm font-semibold tracking-tight text-slate-900 min-[420px]:inline sm:hidden dark:text-white">
+              Ivtex
+            </span>
+            <span className="hidden text-sm font-semibold tracking-tight text-slate-900 sm:inline dark:text-white">
               Ivtex Support
             </span>
           </div>
 
-          <div className="h-4 w-px bg-slate-200 dark:bg-slate-800" />
+          <div className="hidden h-4 w-px bg-slate-200 sm:block dark:bg-slate-800" />
 
           <nav
-            className="flex items-center gap-1"
+            className="flex min-w-0 items-center gap-1"
             aria-label="Primary workspace views"
           >
             <button
               type="button"
               onClick={() => setActiveView('inbox')}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition',
+                'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] font-medium transition sm:px-2.5 sm:py-1.5 sm:text-xs',
                 activeView === 'inbox'
                   ? 'bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-white'
                   : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/50 dark:hover:text-white',
               )}
             >
-              <Inbox className="h-3.5 w-3.5" />
+              <Inbox className="h-3.5 w-3.5 shrink-0" />
               <span>Inbox</span>
               {metrics.unreadCount > 0 && (
                 <span className="rounded-full bg-indigo-600 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-white">
@@ -111,26 +114,28 @@ export function TopNav() {
               type="button"
               onClick={() => setActiveView('dashboard')}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition',
+                'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] font-medium transition sm:px-2.5 sm:py-1.5 sm:text-xs',
                 activeView === 'dashboard'
                   ? 'bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-white'
                   : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/50 dark:hover:text-white',
               )}
             >
-              <BarChart3 className="h-3.5 w-3.5" />
+              <BarChart3 className="h-3.5 w-3.5 shrink-0" />
               <span>Overview</span>
             </button>
           </nav>
         </div>
 
         {/* Right: Primary Action + Theme + Workspace Menu */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <button
             type="button"
             onClick={() => setNewTicketOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-1 dark:focus:ring-offset-slate-900"
+            aria-label="New ticket"
+            title="New Ticket"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-2 py-1.5 text-xs font-medium text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-1 sm:px-3 dark:focus:ring-offset-slate-900"
           >
-            <Plus className="h-3.5 w-3.5" />
+            <Plus className="h-3.5 w-3.5 shrink-0" />
             <span className="hidden sm:inline">New Ticket</span>
           </button>
 
